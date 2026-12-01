@@ -6,7 +6,9 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class Errors {
+    // Giữ nguyên HTTP status và mã lỗi từ tầng nghiệp vụ để frontend xử lý.
     @ExceptionHandler(ApiError.class)
+    // [FLOW-01.05] Đổi lỗi nghiệp vụ thành phản hồi HTTP.
     public ResponseEntity<?> handle(ApiError e) {
         return ResponseEntity.status(e.status).body(Map.of("code", e.code, "message", e.getMessage()));
     }

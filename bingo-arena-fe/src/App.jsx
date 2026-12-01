@@ -11,6 +11,7 @@ import Game from "./pages/Game/Game";
 import Result from "./pages/Result/Result";
 import History from "./pages/History/History";
 
+// [FLOW-01.01] Kiểm tra token trước khi mở trang.
 function ProtectedRoute({ children }) {
   const token = sessionStorage.getItem(
     "bingo_access_token"

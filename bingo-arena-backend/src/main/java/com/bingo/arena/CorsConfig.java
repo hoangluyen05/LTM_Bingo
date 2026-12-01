@@ -48,6 +48,7 @@ public class CorsConfig {
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
+        // Bộ lọc xử lý CORS cho /api/** trước khi request đi đến controller.
         source.registerCorsConfiguration(
                 "/api/**",
                 config

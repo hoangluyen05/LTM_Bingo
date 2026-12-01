@@ -13,6 +13,7 @@ const PUBLIC_ENDPOINTS = [
 ];
 
 // Hàm gọi API dùng chung
+// [FLOW-01.02] Gửi HTTP, gắn Bearer và đọc JSON.
 export async function apiRequest(
   path,
   { method = "GET", body } = {}
@@ -31,6 +32,7 @@ export async function apiRequest(
     ? sessionStorage.getItem("bingo_access_token")
     : null;
 
+  // Hủy việc chờ phía trình duyệt sau 15 giây. Server có thể đã nhận và xử lý request.
   const controller = new AbortController();
 
   const timeout = setTimeout(() => {

@@ -1,5 +1,6 @@
 package com.bingo.arena;
 import org.springframework.http.HttpStatus;
+// Lỗi nghiệp vụ mang HTTP status, mã lỗi và thông báo. Errors chuyển lỗi này thành JSON cho REST.
 public class ApiError extends RuntimeException {
  public final HttpStatus status; public final String code;
  public ApiError(HttpStatus status,String code,String message){super(message);this.status=status;this.code=code;}

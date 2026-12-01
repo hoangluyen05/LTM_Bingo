@@ -22,6 +22,7 @@ public class WebConfig implements WebSocketConfigurer, WebMvcConfigurer {
     public void registerWebSocketHandlers(
             WebSocketHandlerRegistry registry
     ) {
+        // Điểm cuối WebSocket xử lý HTTP Upgrade và kiểm tra Origin của trình duyệt.
         registry.addHandler(socket, "/ws/game")
                 .setAllowedOriginPatterns(
                         "http://localhost:5173",

@@ -42,6 +42,7 @@ export default function Login() {
         return serverErrors[name] || errors[name] || "";
     }
 
+    // [FLOW-03.01] Đăng nhập và lưu phiên trình duyệt.
     async function handleSubmit(e) {
         e.preventDefault();
         if (loading) return;

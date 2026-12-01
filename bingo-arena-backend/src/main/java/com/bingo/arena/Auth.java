@@ -66,6 +66,7 @@ public class Auth {
     }
 
     // Đăng ký tài khoản
+    // [FLOW-02.04] Kiểm tra và lưu tài khoản với BCrypt.
     public void register(
             String username,
             String password) {
@@ -122,6 +123,7 @@ public class Auth {
     }
 
     // Đăng nhập
+    // [FLOW-03.04] So khớp mật khẩu và cấp token.
     public Map<String, Object> login(
             String username,
             String password) {
@@ -178,6 +180,7 @@ public class Auth {
     }
 
     // Tạo token có hiệu lực 24 giờ
+    // Base64 URL chỉ mã hóa biểu diễn. Chữ ký HMAC bảo vệ tính toàn vẹn của uid và exp.
     public String token(long id) {
         try {
             String data = Base64.getUrlEncoder()
@@ -249,6 +252,8 @@ public class Auth {
     }
 
     // Lấy user ID từ Authorization Header
+    // REST lấy chuỗi Bearer từ header. WebSocket gọi verify trực tiếp với token trong payload.
+    // [FLOW-01.04] Đọc và xác minh Bearer token.
     public long requestUser(String header) {
 
         if (header == null ||

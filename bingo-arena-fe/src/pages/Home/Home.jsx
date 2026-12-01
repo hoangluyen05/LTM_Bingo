@@ -10,6 +10,7 @@ function Home() {
     const location = useLocation();
     const [showWelcome, setShowWelcome] = useState(() => Boolean(location.state?.welcome));
     const homeTitle = useRef(null);
+    // [FLOW-03.05] Kết thúc màn chào và đưa focus về trang chủ.
     const finishWelcome = useCallback(() => {
         setShowWelcome(false);
         window.requestAnimationFrame(() => homeTitle.current?.focus());
@@ -29,6 +30,7 @@ function Home() {
     const username =
         user?.displayName || user?.username;
 
+    // [FLOW-13.03] Rời phòng trước khi xóa phiên đăng nhập.
     const handleLogout = async () => {
         if (logoutBusy) return;
 

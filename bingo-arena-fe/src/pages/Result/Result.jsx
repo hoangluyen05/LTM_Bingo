@@ -32,6 +32,7 @@ export default function Result() {
     useEffect(() => {
         let active = true;
 
+        // [FLOW-14.02] Tải lại kết quả cuối từ backend.
         async function loadResult() {
             try {
                 const room = getCachedRoom();
@@ -113,6 +114,7 @@ export default function Result() {
         );
     }
 
+    // [FLOW-14.03] Chọn giao diện hòa, thắng hoặc thua.
     const draw = game.result === "DRAW" || game.winnerUserId == null ||
         (game.players.length === 2 && game.players.every(player => Number(player.bingoLines) >= 5));
     const won = !draw && game.winnerUserId === user?.id;

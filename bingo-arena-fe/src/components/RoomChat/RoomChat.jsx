@@ -28,6 +28,7 @@ export default function RoomChat({ messages, userId, connected, error, onSend })
         return () => { controller.abort(); audio.current?.pause(); };
     }, []);
 
+    // [FLOW-12.08] Phát âm thanh sticker từ tài nguyên frontend.
     const playSticker = useCallback((id) => {
         const sound = stickers[id]?.sound;
         if (!sound) return;
@@ -55,6 +56,7 @@ export default function RoomChat({ messages, userId, connected, error, onSend })
         initialized.current = true;
     }, [lastMessageId]);
 
+    // [FLOW-12.01] Chuyển nội dung chữ hoặc mã sticker cho Game.
     function send(type, content) {
         try {
             setLocalError("");

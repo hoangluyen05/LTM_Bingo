@@ -19,6 +19,7 @@ export default function History() {
     useEffect(() => {
         let active = true;
 
+        // [FLOW-15.01] Tải danh sách trận đã hoàn tất.
         async function loadHistory() {
             setLoading(true);
             setError(null);
@@ -88,6 +89,7 @@ export default function History() {
     }
 
     // Lọc theo kết quả
+    // [FLOW-15.05] Lọc danh sách đã tải theo kết quả.
     const filteredHistory = history.filter((item) => {
         if (filter === "ALL") return true;
 

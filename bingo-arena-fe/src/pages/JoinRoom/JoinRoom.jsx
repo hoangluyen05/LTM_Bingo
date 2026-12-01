@@ -51,6 +51,7 @@ function JoinRoom() {
     }
 
     // Gửi yêu cầu tham gia phòng
+    // [FLOW-06.01] Kiểm tra mã và mở phòng sau khi tham gia.
     async function handleSubmit(e) {
         e.preventDefault();
 

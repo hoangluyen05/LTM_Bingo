@@ -64,6 +64,7 @@ export default function WaitingRoom() {
             });
         }
 
+        // [FLOW-07.09] Nhận cập nhật và xử lý chuyển màn hình.
         const unsubscribe = subscribeRoom(code, {
             onStatus: (status) => {
                 if (active) {
@@ -117,6 +118,7 @@ export default function WaitingRoom() {
             },
         });
 
+        // [FLOW-07.01] Đọc snapshot phòng lần đầu.
         async function loadRoom() {
             setLoadingRoom(true);
             setError("");
@@ -161,6 +163,7 @@ export default function WaitingRoom() {
     // ==========================================
     // 2. BẮT ĐẦU TRẬN ĐẤU
     // ==========================================
+    // [FLOW-08.01] Gửi lệnh bắt đầu và chuyển trang trận.
     async function handleStart() {
         if (!canStart) return;
 
@@ -190,6 +193,7 @@ export default function WaitingRoom() {
     // ==========================================
     // 3. RỜI PHÒNG
     // ==========================================
+    // [FLOW-13.01] Xác nhận rời phòng cụ thể.
     async function handleLeave() {
         if (busy) return;
 
@@ -240,6 +244,7 @@ export default function WaitingRoom() {
     // ==========================================
     // 5. SAO CHÉP MÃ PHÒNG
     // ==========================================
+    // [FLOW-05.02] Sao chép mã phòng từ màn chờ.
     async function handleCopyCode() {
         const roomCode = String(
             room?.roomCode || code || ""

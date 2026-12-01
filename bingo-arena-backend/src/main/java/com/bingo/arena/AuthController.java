@@ -26,6 +26,8 @@ public class AuthController {
         String password
     ) {}
 
+    // @RequestBody ánh xạ JSON thành record. Spring chuyển Map kết quả thành JSON.
+    // [FLOW-02.03] Nhận JSON đăng ký.
     @PostMapping("/register")
     public Map<String, String> register(
             @RequestBody Register request) {
@@ -40,6 +42,7 @@ public class AuthController {
         );
     }
 
+    // [FLOW-03.03] Chuyển thông tin đăng nhập cho Auth.
     @PostMapping("/login")
     public Map<String, Object> login(
             @RequestBody Login request) {

@@ -35,6 +35,7 @@ export default function CreateRoom() {
     // ==========================================
     // 1. TẠO PHÒNG MỚI
     // ==========================================
+    // [FLOW-04.01] Tạo phòng theo cỡ bảng đã chọn.
     async function handleCreateRoom() {
         if (loading || leaving || room) return;
 
@@ -72,6 +73,7 @@ export default function CreateRoom() {
     // 2. SAO CHÉP MÃ PHÒNG
     // Hỗ trợ localhost, HTTPS và HTTP LAN
     // ==========================================
+    // [FLOW-05.01] Sao chép mã phòng ở màn tạo phòng.
     async function handleCopyCode() {
         if (!room?.roomCode) {
             setNotice("Không tìm thấy mã phòng.");
@@ -187,6 +189,7 @@ export default function CreateRoom() {
     // ==========================================
     // 3. VÀO PHÒNG CHỜ
     // ==========================================
+    // [FLOW-04.05] Mở phòng chờ theo mã vừa tạo.
     function handleEnterRoom() {
         if (!room || loading || leaving) return;
 

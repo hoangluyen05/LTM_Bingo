@@ -42,6 +42,7 @@ export default function Register() {
         return serverErrors[name] || errors[name] || "";
     }
 
+    // [FLOW-02.01] Kiểm tra biểu mẫu trước khi đăng ký.
     async function handleSubmit(e) {
         e.preventDefault();
         if (loading) return;

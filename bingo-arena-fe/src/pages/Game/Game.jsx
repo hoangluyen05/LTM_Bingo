@@ -55,6 +55,7 @@ export default function Game() {
         let active = true;
         let transport = null;
 
+        // [FLOW-09.07] Cập nhật bảng, lượt, đồng hồ và kết quả.
         function applyState(state) {
             if (!active) return;
 
@@ -76,6 +77,7 @@ export default function Game() {
             }
         }
 
+        // [FLOW-09.01] Tìm matchId rồi tải trạng thái ban đầu.
         async function initializeGame() {
             setLoading(true);
             setError("");
@@ -119,6 +121,7 @@ export default function Game() {
 
                 transport = subscribeGame(matchId, {
                     onState: applyState,
+                    // [FLOW-12.07] Gộp tin realtime với lịch sử theo ID.
                     onChatMessage: (message) => {
                         if (!active || !message) return;
                         setChatError("");
@@ -188,6 +191,7 @@ export default function Game() {
     }, [game?.status]);
 
     // Gửi tuần tự các lần hoán đổi để không bị ghi đè sai thứ tự.
+    // [FLOW-10.02] Kiểm hạn chuẩn bị và gửi đổi ô.
     function handleSwap(from, to) {
         const current = gameRef.current;
         if (!current || current.status !== "PREPARING" ||
@@ -218,6 +222,7 @@ export default function Game() {
     }
 
     // Người chơi chọn số trên bảng
+    // [FLOW-11.02] Kiểm lượt và gửi số đã chọn.
     async function handleSelectNumber(number) {
         if (!game || busy) return;
 
@@ -268,6 +273,7 @@ export default function Game() {
     }
 
     // Rời trận: người rời bị xử thua
+    // [FLOW-13.02] Xác nhận bỏ trận và đóng kết nối sau khi rời.
     async function handleLeaveGame() {
         if (leaving) return;
 
@@ -566,6 +572,7 @@ export default function Game() {
                         connected={connection === "connected" && !leaving}
                         error={chatError}
                         onSend={(type, content) => {
+                            // [FLOW-12.02] Nối giao diện chat với transport WebSocket.
                             if (!transportRef.current?.sendChat) throw new Error("Chat chưa kết nối.");
                             transportRef.current.sendChat(type, content);
                         }}

@@ -10,6 +10,7 @@ public final class BingoRules {
         return board(5);
     }
 
+    // [FLOW-08.05] Xáo số tạo bảng riêng cho người chơi.
     public static List<List<Integer>> board(int size) {
         if (size < 5 || size > 8) throw new IllegalArgumentException("Board size must be 5 to 8");
         List<Integer> nums = new ArrayList<>();
@@ -22,6 +23,7 @@ public final class BingoRules {
         return b;
     }
 
+    // [FLOW-11.06] Đếm hàng, cột và hai đường chéo hoàn chỉnh.
     public static int lines(List<List<Integer>> board, Set<Integer> called) {
         int size = board.size();
         int count = 0;

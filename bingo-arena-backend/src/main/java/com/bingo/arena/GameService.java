@@ -49,6 +49,7 @@ public class GameService {
         return Map.of("id", u.get("id"), "displayName", u.get("displayName"));
     }
 
+    // Chỉ phát WebSocket sau khi giao dịch đã commit để snapshot đọc được dữ liệu mới.
     private void afterCommit(Runnable run) {
         if (TransactionSynchronizationManager.isSynchronizationActive())
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -97,6 +98,7 @@ public class GameService {
     }
 
     @Transactional
+    // [FLOW-04.04] Lưu phòng WAITING với mã BG-xxxx.
     public Map<String, Object> create(long uid, int boardSize) {
         if (boardSize < 5 || boardSize > 8)
             throw err(HttpStatus.BAD_REQUEST, "INVALID_BOARD_SIZE", "Board size must be between 5 and 8.");
@@ -116,6 +118,7 @@ public class GameService {
     }
 
     @Transactional
+    // [FLOW-06.04] Thêm khách và thông báo cho phòng chờ.
     public Map<String, Object> join(String code, long uid) {
         var r = roomRow(code);
         if (!"WAITING".equals(r.get("status")))
@@ -137,6 +140,7 @@ public class GameService {
         return roomView(roomRow(code));
     }
 
+    // [FLOW-07.04] Chỉ trả snapshot cho thành viên.
     public Map<String, Object> getRoom(String code, long uid) {
         var r = roomRow(code);
         member(r, uid);
@@ -146,6 +150,7 @@ public class GameService {
     // Called by the explicit leave button and by logout/home navigation.
     // Lock the room row so two concurrent leave requests cannot overwrite the result.
     @Transactional
+    // [FLOW-13.09] Cập nhật phòng và kết quả khi một người rời.
     public void leave(String code, long uid) {
         var rows = db.queryForList(
                 "SELECT * FROM rooms WHERE room_code=? FOR UPDATE",
@@ -197,6 +202,7 @@ public class GameService {
 
     // Also works when the frontend has lost its cached room code.
     @Transactional
+    // [FLOW-13.08] Dò các phòng đang hoạt động theo uid.
     public void leaveCurrent(long uid) {
         var rows = db.queryForList(
                 "SELECT room_code FROM rooms WHERE status IN ('WAITING','PLAYING') " +
@@ -205,6 +211,7 @@ public class GameService {
     }
 
     @Transactional
+    // [FLOW-08.04] Tạo trận và hai bảng trong một giao dịch.
     public Map<String, Object> start(String code, long uid) {
         var r = roomRow(code);
         if (num(r.get("host_user_id")) != uid)
@@ -252,6 +259,7 @@ public class GameService {
         }
     }
 
+    // [FLOW-09.04] Tạo snapshot trận theo người nhận.
     public Map<String, Object> matchView(long id, long uid) {
         var m = matchRow(id);
         matchMember(m, uid);
@@ -298,6 +306,7 @@ public class GameService {
     // Đổi vị trí hai ô trên bảng của chính người chơi, chỉ trong 10 giây chuẩn bị.
     // Khóa bản ghi match để serialize thao tác swap và thời điểm bắt đầu.
     @Transactional
+    // [FLOW-10.06] Khóa trận, kiểm hạn và cập nhật bảng riêng.
     public Map<String, Object> swapBoard(long mid, long uid, int from, int to) {
         var m = one("SELECT m.*,r.host_user_id,r.guest_user_id FROM matches m " +
                 "JOIN rooms r ON r.id=m.room_id WHERE m.id=? FOR UPDATE", mid);
@@ -325,6 +334,7 @@ public class GameService {
     // Scheduler chạy trên server, không phụ thuộc client có đang mở trang hay không.
     @org.springframework.scheduling.annotation.Scheduled(fixedDelay = 250)
     @Transactional
+    // [FLOW-10.07] Chuyển trận sang PLAYING khi hết giờ.
     public void activatePreparedMatches() {
         long now = System.currentTimeMillis();
         var rows = db.queryForList("SELECT id FROM matches WHERE status='PREPARING' " +
@@ -338,6 +348,7 @@ public class GameService {
     }
 
     @Transactional
+    // [FLOW-11.05] Ghi lượt, tính điểm và quyết định bước tiếp theo.
     public void call(long mid, long uid, int number) {
         var m = one("SELECT m.*,r.room_code,r.host_user_id,r.guest_user_id FROM matches m " +
                 "JOIN rooms r ON r.id=m.room_id WHERE m.id=? FOR UPDATE", mid);
@@ -367,6 +378,7 @@ public class GameService {
             db.update("UPDATE match_players SET bingo_lines=?,marked_count=? WHERE match_id=? AND user_id=?", lines,
                     called.size(), mid, pid);
         }
+        // [FLOW-11.07] Xét thắng hoặc hòa sau cùng một lượt.
         boolean h = scores.get(host) >= 5, g = scores.get(guest) >= 5;
         if (h || g) {
             // Evaluate both boards after the same call; neither the host nor caller gets priority.
@@ -389,6 +401,7 @@ public class GameService {
         }
     }
 
+    // [FLOW-15.04] Truy vấn trận đã kết thúc của người gọi.
     public List<Map<String, Object>> history(long uid) {
         var rows = db.queryForList(
                 "SELECT m.id matchId,CASE WHEN r.host_user_id=? THEN ug.display_name ELSE uh.display_name END opponentName,mp.result,m.started_at startedAt,m.ended_at endedAt FROM matches m JOIN rooms r ON r.id=m.room_id JOIN users uh ON uh.id=r.host_user_id JOIN users ug ON ug.id=r.guest_user_id JOIN match_players mp ON mp.match_id=m.id AND mp.user_id=? WHERE m.status='FINISHED' ORDER BY m.ended_at DESC",

@@ -41,6 +41,7 @@ public class ChatService {
             "u.display_name AS displayName,c.message_type AS type,c.content,c.created_at_ms AS createdAtMs " +
             "FROM chat_messages c JOIN users u ON u.id=c.user_id ";
 
+    // [FLOW-12.06] Lấy 100 tin gần nhất cho thành viên.
     public List<Map<String, Object>> history(long mid, long uid) {
         authorize(mid, uid, false);
         var rows = db.queryForList(MESSAGE_QUERY + "WHERE c.match_id=? ORDER BY c.id DESC LIMIT 100", mid);
@@ -49,6 +50,7 @@ public class ChatService {
     }
 
     @Transactional
+    // [FLOW-12.05] Kiểm nội dung, giới hạn tốc độ và lưu tin.
     public Map<String, Object> post(long mid, long uid, String type, String content) {
         String value = validateContent(type, content);
         // Serialize each sender, including multiple browser tabs, for the rate limit.

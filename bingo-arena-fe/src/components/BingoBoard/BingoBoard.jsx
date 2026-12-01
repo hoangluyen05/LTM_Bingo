@@ -22,6 +22,7 @@ export default function BingoBoard({
     const { icons, banner } = useBingoCelebration(valid ? cells.join(",") : "", JSON.stringify(lines), matchId);
     if (!valid) return <div className="bingo-board-wrapper">Đang tải bảng Bingo...</div>;
 
+    // [FLOW-11.01] Dùng số đã gọi để đánh dấu các ô.
     const calledSet = new Set(called);
     const completed = new Set(lines.flat());
 
@@ -46,6 +47,7 @@ export default function BingoBoard({
         setHovered(cell ? Number(cell.dataset.bingoIndex) : null);
     }
 
+    // [FLOW-10.01] Xác định hai ô cần hoán đổi.
     function handlePointerUp(event, index) {
         const p = pointer.current;
         pointer.current = null;
