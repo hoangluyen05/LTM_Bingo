@@ -154,3 +154,248 @@ button:focus-visible, a:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     button, input, .history-table tbody tr { transition: none; }
 }
+
+/* Shared Bingo Arena art direction across the app screens. */
+:root {
+    --primary: #9333ea;
+    --primary-light: #c084fc;
+    --secondary: #06b6d4;
+    --gold: #ffc83d;
+    --danger: #ff7795;
+    --arena-bg: #0e1028;
+    --arena-panel: #11172bee;
+    --arena-border: #a78bfa66;
+    --arena-text: #f8faff;
+    --arena-muted: #cbd5e1;
+}
+
+#root :is(.login-container, .register-container, .create-room-container,
+    .join-room-container, .waiting-room-container, .history-container,
+    .game-container, .home-container) {
+    background-color: var(--arena-bg);
+    background-image:
+        linear-gradient(125deg, #0e102855, #0b153955 55%, #0e102855),
+        url("/bingo-arena-background.svg"),
+        radial-gradient(ellipse at top left, #39145e, transparent 45%),
+        radial-gradient(ellipse at bottom right, #123a70, transparent 45%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+#root :is(.login-box, .register-box, .create-room-box, .join-room-box,
+    .waiting-room-box, .history-box, .game-box) {
+    border: 1px solid var(--arena-border);
+    background: linear-gradient(145deg, #2b224cdd, #11172bee 55%, #252044ee);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 34px #8c45ff30, 0 20px 50px #05081770,
+        inset 0 0 25px #8c45ff12;
+}
+
+#root :is(.login-title, .register-title, .create-room-title,
+    .join-room-title, .waiting-room-box h1, .history-header h1,
+    .game-header h1, .home-title) {
+    color: #f8faff;
+    text-shadow: 0 2px 20px #b36cff58;
+}
+
+#root :is(.login-subtitle, .register-subtitle, .create-room-subtitle,
+    .join-room-subtitle, .waiting-room-subtitle, .history-header p,
+    .home-player) { color: var(--arena-muted); }
+
+/* Auth cards */
+#root :is(.login-box, .register-box) {
+    width: min(520px, calc(100% - 20px));
+    padding: clamp(28px, 5vw, 48px);
+    border-radius: 28px;
+}
+#root :is(.login-title, .register-title) {
+    font-size: clamp(30px, 4vw, 40px);
+    font-style: italic;
+    font-weight: 900;
+}
+#root :is(.login-field, .register-field) { text-align: left; }
+#root :is(.login-field, .register-field) label {
+    color: #f5f2ff;
+    font-weight: 700;
+}
+#root :is(.login-field, .register-field) input {
+    min-height: 54px;
+    padding: 0 16px;
+    border: 1px solid #a78bfa55;
+    border-radius: 14px;
+    background: #ffffff0d;
+    color: var(--arena-text);
+}
+#root :is(.login-field, .register-field) input::placeholder { color: #b9bfd4; }
+#root :is(.login-button, .register-button) {
+    min-height: 58px;
+    border: 1px solid #bd75ff;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #a641fc, #5720c1);
+    box-shadow: 0 5px 22px #8b30ff38;
+}
+#root :is(.login-register, .register-back) { color: var(--arena-muted); }
+#root :is(.login-register a, .register-back) { color: #22d3ee; font-weight: 750; }
+
+/* Create room */
+#root .create-room-container { padding: 32px 18px; }
+#root .create-room-box {
+    width: min(720px, 100%);
+    padding: clamp(26px, 4vw, 40px);
+    border-radius: 28px;
+}
+#root .create-room-title, #root .join-room-title {
+    font-size: clamp(29px, 4vw, 40px);
+    font-style: italic;
+    font-weight: 900;
+}
+#root .create-room-info, #root .create-room-code-box {
+    border: 1px solid #ffffff22;
+    border-radius: 18px;
+    background: #ffffff09;
+}
+#root .create-room-size-field label,
+#root .create-room-info > p { color: var(--arena-text); font-weight: 700; }
+#root .create-room-size-select select {
+    min-height: 54px;
+    border-color: #a78bfa66;
+    border-radius: 14px;
+    background: #ffffff0d;
+}
+#root :is(.create-room-button, .create-room-copy-button, .create-room-enter-button,
+    .create-room-back-button, .join-room-submit, .join-room-back,
+    .waiting-room-start, .waiting-room-leave, .waiting-room-retry,
+    .history-back-button) {
+    min-height: 52px;
+    border-radius: 14px;
+    font-weight: 800;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+#root :is(.create-room-button, .create-room-copy-button, .join-room-submit,
+    .waiting-room-start, .history-back-button) {
+    border: 1px solid #bd75ff;
+    background: linear-gradient(120deg, #a641fc, #5720c1);
+    box-shadow: 0 5px 20px #8b30ff30;
+}
+#root :is(.create-room-enter-button, .join-room-submit) {
+    border: 1px solid #22d3ee;
+    background: linear-gradient(120deg, #08b8cf, #075e83);
+}
+#root .create-room-back-button, #root .join-room-back {
+    border: 1px solid #ffffff25;
+    background: #ffffff0c;
+}
+
+/* Join room */
+#root .join-room-container { padding: 28px 18px; }
+#root .join-room-box {
+    width: min(720px, 100%);
+    padding: clamp(26px, 4vw, 42px);
+    border-radius: 28px;
+}
+#root .join-room-field label { color: var(--arena-text); font-weight: 700; }
+#root .join-room-field input {
+    min-height: 58px;
+    border: 1px solid #a78bfa88;
+    border-radius: 15px;
+    background: #ffffff0d;
+    color: var(--arena-text);
+    text-align: left;
+    padding-inline: 18px;
+}
+#root .join-room-field input:focus { border-color: var(--primary-light); box-shadow: 0 0 0 4px #9333ea2b; }
+#root .join-room-box form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+#root .join-room-box .join-room-field { margin: 0; }
+#root .join-room-box .join-room-submit { min-width: 220px; margin: 0 0 22px; }
+#root .join-room-box .join-room-back { margin-top: 12px; }
+
+/* Waiting room */
+#root .waiting-room-container { padding: 28px 18px; }
+#root .waiting-room-box { max-width: 820px; padding: clamp(26px, 4vw, 42px); border-radius: 28px; }
+#root .waiting-room-box h1 { font-size: clamp(30px, 4vw, 40px); font-style: italic; font-weight: 900; }
+#root .waiting-room-code-box, #root .waiting-room-connection,
+#root .waiting-room-player {
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+    background: #ffffff0a;
+}
+#root .waiting-room-code-box h2 { color: #67e8f9; font-size: 36px; }
+#root .waiting-room-players { gap: 16px; }
+#root .waiting-room-player { padding: 24px 14px; }
+#root .waiting-room-avatar { background: linear-gradient(140deg, #a641fc, #5720c1); box-shadow: 0 4px 18px #9333ea44; }
+#root .waiting-room-role { background: #ffc83d; }
+#root .waiting-room-role.guest { background: #164e63; color: #a5f3fc; }
+#root .waiting-room-connection { color: var(--arena-muted); }
+
+/* Match history */
+#root .history-container { padding: clamp(22px, 5vw, 56px) 20px; }
+#root .history-box { max-width: 1180px; padding: clamp(20px, 3vw, 34px); border-radius: 24px; }
+#root .history-header h1 { font-size: clamp(26px, 3vw, 36px); font-weight: 850; }
+#root .history-filters {
+    padding: 10px;
+    border: 1px solid #a78bfa44;
+    border-radius: 16px;
+    background: #ffffff08;
+}
+#root .history-filters button { border: 1px solid transparent; border-radius: 11px; background: #ffffff0d; }
+#root .history-filters button.history-active { border-color: #bd75ff; background: linear-gradient(120deg, #9333ea, #5720c1); }
+#root .history-table-wrapper { border: 1px solid #a78bfa40; border-radius: 16px; background: #10172dbb; }
+#root .history-table thead { background: #352962; }
+#root .history-table th { color: #d9c8ff; }
+#root .history-table td { border-color: #ffffff13; }
+#root .history-table tbody tr { background: #ffffff05; }
+#root .history-table tbody tr:hover { background: #8b5cf622; }
+#root .history-back-button { max-width: 240px; }
+
+/* Match table */
+#root .game-container {
+    background-image:
+        linear-gradient(125deg, #0e102855, #0b153955 55%, #0e102855),
+        url("/bingo-arena-background.svg"),
+        radial-gradient(ellipse at top left, #39145e, transparent 45%),
+        radial-gradient(ellipse at bottom right, #123a70, transparent 45%);
+    background-size: cover;
+    background-attachment: fixed;
+}
+#root .game-box { border-color: #a78bfa70; background: linear-gradient(145deg, #171b3ce8, #10182fea 58%, #171b3ce8); }
+#root .game-left, #root .game-called-section, #root .game-last-number {
+    border-color: #a78bfa55;
+    background: #10172dd9;
+    backdrop-filter: blur(12px);
+}
+#root .game-player { background: linear-gradient(145deg, #2b2c59, #182543); }
+#root .game-called-number { background: #273259; }
+#root .room-chat {
+    border-color: #8f6bea70;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #1a2144ed, #10172ded);
+    backdrop-filter: blur(12px);
+}
+#root .room-chat-header { background: #ffffff08; }
+#root .chat-compose-area { background: #141b38; }
+
+@media (min-width: 1201px) {
+    #root .game-layout {
+        grid-template-columns: minmax(220px, .82fr) minmax(400px, 1.3fr) minmax(270px, .9fr);
+        align-items: stretch;
+    }
+    #root .game-right { grid-column: 1; grid-row: 1; }
+    #root .game-left { grid-column: 2; grid-row: 1; }
+    #root .room-chat { grid-column: 3; grid-row: 1; }
+}
+
+@media (max-width: 640px) {
+    #root .join-room-box form { grid-template-columns: 1fr; gap: 0; }
+    #root .join-room-box .join-room-submit { width: 100%; min-width: 0; margin: 16px 0 0; }
+    #root .history-container { padding: 16px 10px; }
+    #root :is(.create-room-box, .join-room-box, .waiting-room-box) { padding: 22px 18px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #root :is(.create-room-button, .create-room-copy-button, .create-room-enter-button,
+        .create-room-back-button, .join-room-submit, .join-room-back,
+        .waiting-room-start, .waiting-room-leave, .waiting-room-retry,
+        .history-back-button) { transition: none; }
+}

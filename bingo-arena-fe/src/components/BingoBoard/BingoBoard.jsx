@@ -67,7 +67,7 @@ export default function BingoBoard({
         }
     }
 
-    return <div className="bingo-board-wrapper">
+    return <div className="bingo-board-wrapper" style={{ "--board-ratio": `${size} / ${size + (size === 5 ? 1 : 0)}` }}>
         {banner && createPortal(<div className="bingo-celebration" key={banner.id}>
             <div className="bingo-celebration-bursts" aria-hidden="true">
                 {[0, 1, 2, 3].map(burst => <div className="bingo-mini-firework" key={burst} style={{ "--burst-x": `${[12, 88, 25, 76][burst]}%`, "--burst-y": `${[25, 35, 75, 72][burst]}%`, "--burst-delay": `${burst * .18}s`, "--burst-color": ["#ffe58b", "#b8a0ff", "#8bffe1", "#ffade1"][burst] }}>
@@ -81,8 +81,8 @@ export default function BingoBoard({
                 <small>Đã hoàn thành {banner.total}/5 đường</small>
             </div>
         </div>, document.body)}
-        <div className="bingo-board-grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
-            {(size === 5 ? ["B", "I", "N", "G", "O"] : Array.from({ length: size }, (_, i) => i + 1)).map(letter =>
+        <div className="bingo-board-grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size + (size === 5 ? 1 : 0)}, minmax(0, 1fr))` }}>
+            {(size === 5 ? ["B", "I", "N", "G", "O"] : []).map(letter =>
                 <div className="bingo-board-heading" key={letter}>{letter}</div>
             )}
             {cells.map((number, index) => {

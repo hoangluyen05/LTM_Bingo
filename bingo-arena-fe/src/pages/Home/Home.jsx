@@ -70,7 +70,7 @@ function Home() {
                 <div className="home-logo">B</div>
 
                 <h1 className="home-title" ref={homeTitle} tabIndex={-1}>
-                    BINGO ARENA
+                    BINGO <span className="home-title-accent">ARENA</span>
                 </h1>
 
                 <p className="home-player">
@@ -84,7 +84,9 @@ function Home() {
                         navigate("/create-room")
                     }
                 >
-                    + TẠO PHÒNG
+                    <span className="home-button-icon" aria-hidden="true">＋</span>
+                    <span>TẠO PHÒNG</span>
+                    <span className="home-button-arrow" aria-hidden="true">›</span>
                 </button>
 
                 <button
@@ -93,7 +95,9 @@ function Home() {
                         navigate("/join-room")
                     }
                 >
-                    THAM GIA PHÒNG
+                    <span className="home-button-icon" aria-hidden="true">♟</span>
+                    <span>THAM GIA PHÒNG</span>
+                    <span className="home-button-arrow" aria-hidden="true">›</span>
                 </button>
 
                 <button
@@ -102,7 +106,9 @@ function Home() {
                         navigate("/history")
                     }
                 >
-                    LỊCH SỬ TRẬN ĐẤU
+                    <span className="home-button-icon" aria-hidden="true">▦</span>
+                    <span>LỊCH SỬ TRẬN ĐẤU</span>
+                    <span className="home-button-arrow" aria-hidden="true">›</span>
                 </button>
 
                 {logoutError && (
@@ -116,9 +122,10 @@ function Home() {
                     className="home-button home-logout"
                     onClick={handleLogout}
                 >
-                    {logoutBusy
+                    <span className="home-button-icon" aria-hidden="true">⇥</span>
+                    <span>{logoutBusy
                         ? "ĐANG ĐĂNG XUẤT..."
-                        : "ĐĂNG XUẤT"}
+                        : "ĐĂNG XUẤT"}</span>
                 </button>
             </div>
         </div>

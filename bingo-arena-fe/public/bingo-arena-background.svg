@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="purpleWave" x1="60" y1="-20" x2="350" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B1C99"/><stop offset=".6" stop-color="#35165F"/><stop offset="1" stop-color="#211645"/>
+    </linearGradient>
+    <linearGradient id="blueWave" x1="1590" y1="590" x2="1270" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0876D6"/><stop offset=".55" stop-color="#10458E"/><stop offset="1" stop-color="#15285A"/>
+    </linearGradient>
+    <radialGradient id="ballPurple" cx="0" cy="0" r="1" gradientTransform="matrix(44 54 -54 44 83 28)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7B6FF"/><stop offset=".48" stop-color="#A64BF0"/><stop offset="1" stop-color="#5715B1"/>
+    </radialGradient>
+    <radialGradient id="ballGold" cx="0" cy="0" r="1" gradientTransform="matrix(43 53 -53 43 83 28)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1A4"/><stop offset=".52" stop-color="#FFC43E"/><stop offset="1" stop-color="#D78416"/>
+    </radialGradient>
+    <radialGradient id="ballCyan" cx="0" cy="0" r="1" gradientTransform="matrix(43 53 -53 43 83 28)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2FCFF"/><stop offset=".52" stop-color="#42D7EC"/><stop offset="1" stop-color="#08749F"/>
+    </radialGradient>
+    <radialGradient id="ballPink" cx="0" cy="0" r="1" gradientTransform="matrix(43 53 -53 43 83 28)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD0F1"/><stop offset=".52" stop-color="#F35AC5"/><stop offset="1" stop-color="#9E288C"/>
+    </radialGradient>
+    <radialGradient id="ballBlue" cx="0" cy="0" r="1" gradientTransform="matrix(43 53 -53 43 83 28)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8EEFF"/><stop offset=".52" stop-color="#47A6FF"/><stop offset="1" stop-color="#1450B5"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="card">
+      <rect width="160" height="205" rx="24" fill="#6F3DB6" fill-opacity=".07" stroke="#8F55D9" stroke-opacity=".22" stroke-width="6"/>
+      <text x="80" y="43" text-anchor="middle" fill="#9564D3" fill-opacity=".22" font-family="Arial,sans-serif" font-size="28" font-weight="900" font-style="italic">BINGO</text>
+      <g fill="#9D65E5" fill-opacity=".12">
+        <rect x="22" y="63" width="32" height="32" rx="6"/><rect x="64" y="63" width="32" height="32" rx="6"/><rect x="106" y="63" width="32" height="32" rx="6"/>
+        <rect x="22" y="105" width="32" height="32" rx="6"/><rect x="64" y="105" width="32" height="32" rx="6"/><rect x="106" y="105" width="32" height="32" rx="6"/>
+        <rect x="22" y="147" width="32" height="32" rx="6"/><rect x="64" y="147" width="32" height="32" rx="6"/><rect x="106" y="147" width="32" height="32" rx="6"/>
+      </g>
+    </g>
+    <g id="ball">
+      <circle cx="42" cy="42" r="41" fill="currentColor" fill-opacity=".28" filter="url(#glow)"/>
+      <circle cx="42" cy="42" r="39" fill="url(#paint)" stroke="#FFF" stroke-opacity=".34" stroke-width="2"/>
+      <circle cx="42" cy="42" r="25" fill="#FFF" fill-opacity=".27"/>
+      <text x="42" y="57" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-size="43" font-weight="900">B</text>
+    </g>
+  </defs>
+  <path d="M0 0h390C281 83 113 99 0 231V0Z" fill="url(#purpleWave)"/>
+  <path d="M0 228C106 95 282 81 390 0" stroke="#B94BFF" stroke-opacity=".8" stroke-width="4"/>
+  <path d="M0 682c164-4 191 102 342 158 119 44 212 46 324 60H0V682Z" fill="url(#purpleWave)"/>
+  <path d="M0 668c175 1 211 110 364 163 99 35 194 49 302 69" stroke="#A34CF3" stroke-opacity=".85" stroke-width="4"/>
+  <path d="M1600 558c-144 62-149 215-320 286-93 39-199 46-330 56h650V558Z" fill="url(#blueWave)"/>
+  <path d="M1600 730c-162 32-201 135-402 170" stroke="#27A9FF" stroke-opacity=".85" stroke-width="4"/>
+  <path d="M1600 576c-128 59-160 218-322 274" stroke="#48B8FF" stroke-opacity=".38" stroke-width="2"/>
+  <use href="#card" x="66" y="296" transform="rotate(-13 146 398)"/>
+  <use href="#card" x="1370" y="357" transform="rotate(13 1450 459)"/>
+  <g transform="translate(274 192)" style="color:#5D2AA5"><circle r="43" fill="url(#ballPurple)"/><circle r="26" fill="#FFF" fill-opacity=".28"/><text y="15" text-anchor="middle" fill="#54238D" font-family="Arial,sans-serif" font-size="43" font-weight="900">B</text></g>
+  <g transform="translate(1260 248)" style="color:#9A610F"><circle r="40" fill="url(#ballGold)"/><circle r="24" fill="#FFF" fill-opacity=".28"/><text y="14" text-anchor="middle" fill="#8C5710" font-family="Arial,sans-serif" font-size="39" font-weight="900">I</text></g>
+  <g transform="translate(297 602)" style="color:#075875"><circle r="41" fill="url(#ballCyan)"/><circle r="25" fill="#FFF" fill-opacity=".28"/><text y="15" text-anchor="middle" fill="#0A5772" font-family="Arial,sans-serif" font-size="40" font-weight="900">N</text></g>
+  <g transform="translate(1270 577)" style="color:#8B1E71"><circle r="41" fill="url(#ballPink)"/><circle r="25" fill="#FFF" fill-opacity=".28"/><text y="15" text-anchor="middle" fill="#8D1F70" font-family="Arial,sans-serif" font-size="40" font-weight="900">G</text></g>
+  <g transform="translate(1328 746)" style="color:#074C9A"><circle r="42" fill="url(#ballBlue)"/><circle r="26" fill="#FFF" fill-opacity=".28"/><text y="15" text-anchor="middle" fill="#0B4D9C" font-family="Arial,sans-serif" font-size="40" font-weight="900">O</text></g>
+  <path d="m482 217 4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Zm613 314 4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12Z" fill="#FFD363" filter="url(#glow)"/>
+</svg>
